@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "BioGPT API",
+    "description": "Coleção de testes para BioGPT - API de consulta inteligente de dados de proteínas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        },
+        "description": "Verifica o status da API e do banco de dados"
+      }
+    },
+    {
+      "name": "List All Columns",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/columns",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["columns"]
+        },
+        "description": "Lista todas as colunas disponíveis com seus mapeamentos"
+      }
+    },
+    {
+      "name": "Query - Columns A and B",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"desejo receber os dados da coluna A e B\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Consulta dados das colunas A (Id) e B (Length)"
+      }
+    },
+    {
+      "name": "Query - Columns C, D and E",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"quero saber quais dados estão na coluna C, D e E\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Consulta dados das colunas C (kDa), D (Isoelectric_Point) e E (Hydropathy)"
+      }
+    },
+    {
+      "name": "Query - Natural Language (Id and Sequence)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"Mostre o Id e a Sequence de todas as proteínas\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Usa linguagem natural para solicitar Id e Sequence"
+      }
+    },
+    {
+      "name": "Query - Keywords (Location and Molecular Weight)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"Preciso ver a localização e o peso molecular\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Usa palavras-chave para identificar colunas (Localization e kDa)"
+      }
+    },
+    {
+      "name": "Query - All Columns",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"Quero todas as colunas disponíveis\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Retorna todas as 25 colunas do dataset"
+      }
+    },
+    {
+      "name": "Query - Mixed Approach",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"Me dê a coluna A e também a sequência das proteínas\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Combina referência por letra (A) e nome de coluna (sequence)"
+      }
+    },
+    {
+      "name": "Query - Gene Ontology",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"Quero informações sobre Gene Ontology\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Busca por palavra-chave específica do domínio biológico"
+      }
+    },
+    {
+      "name": "Query - Annotations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pergunta\": \"Mostre todas as anotações disponíveis\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["query"]
+        },
+        "description": "Busca colunas relacionadas a anotações (Interpro, PFAM, Panther)"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
